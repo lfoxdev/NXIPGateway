@@ -17,7 +17,6 @@ namespace WebUI
 {
 
 	void crmLoop(void* arg);
-	void cfgLoad();
 	void cfgDelete();
 	void start();
 	void onInterface();
@@ -27,7 +26,7 @@ namespace WebUI
 	void notify(const String& type, const String& text, long tout = 5, bool x = true);
 	void btnResponse(const char* name);
 	String getID();
-	String configKeyLoad(const String& name, const String& default_val);
+	String configKeyLoad(const String& name);
 };
 
 

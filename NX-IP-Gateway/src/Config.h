@@ -8,7 +8,7 @@
 
 #define LOG_LOCAL_LEVEL ESP_LOG_INFO
 
-#define VERSION "1.1.0"
+#define VERSION "1.1.1"
 
 // Panel address on NX bus
 #define PANEL 0x08
@@ -36,6 +36,8 @@
 #define WEBUI_UPD_PERIOD_STAT 1000
 // How often full panel status would be updated on web page
 #define WEBUI_UPD_PERIOD_FULL 10000
+
+#define OTA_CONNECTION_TIMEOUT 15000
 
 // TCP ports
 #define DIRECT_UI_PORT 23

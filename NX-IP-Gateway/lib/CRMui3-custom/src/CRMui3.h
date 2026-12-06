@@ -119,10 +119,6 @@ class CRMui3 {
     String getID();
     String upTime(bool s = false);
 		uint32_t upTimeSec();
-    // == BEGIN EDIT ==
-    // Make public
-    void cfgLoad();
-    // == END EDIT ==
     void cfgSave();
     void cfgDelete();
     void espReboot();
@@ -201,10 +197,7 @@ class CRMui3 {
     bool _AutoSaveStatus = false;
     uint32_t _AutoSaveTimer = 0;
     void defaultWifi(uint8_t, const String &ap_ssid, const String &ap_pass, const String &ssid, const String &pass, long wtc);
-    // == BEGIN EDIT ==.
-    // Make public
-    //void cfgLoad();
-    // == END EDIT ==
+    void cfgLoad();
     void cfgAutoSave();
     void cfgPrint();
     void var_auto_save(bool);

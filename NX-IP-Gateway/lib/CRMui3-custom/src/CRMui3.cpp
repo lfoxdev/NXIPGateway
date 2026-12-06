@@ -72,7 +72,7 @@ void CRMui3::begin(const String &app_name, void (*uiFunction)(), void (*updateFu
   /*if (_disableWiFiManagement) {
     WiFi.mode(WIFI_AP);
   } else wifiStart();*/
-  #ifdef CONFIG_ETH_ENABLED
+  #if ETH_ENABLED == 1
     if (var(F("_uw")) == "1")
   #endif
       wifiStart();
@@ -172,6 +172,9 @@ void CRMui3::defaultWifi(uint8_t mode, const String &ap_ssid, const String &ap_p
   if (var(F("_s")) == F("null")) var(F("_s"), ssid);
   if (var(F("_p")) == F("null")) var(F("_p"), pass);
   if (var(F("_wt")) == F("null")) var(F("_wt"), wtc);
+  // == BEGIN EDIT ==
+  if (var(F("_uw")) == F("null")) var(F("_wt"), 1);
+  // == END EDIT ==
 }
 
 

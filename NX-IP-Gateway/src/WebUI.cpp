@@ -90,11 +90,6 @@ void WebUI::crmLoop(void* arg)
 	crm.run();
 }
 
-void WebUI::cfgLoad()
-{
-	crm.cfgLoad();
-}
-
 void WebUI::cfgDelete()
 {
 	crm.cfgDelete();
@@ -361,13 +356,9 @@ String WebUI::getID()
 	return crm.getID();
 }
 
-String WebUI::configKeyLoad(const String& name, const String& default_val)
+String WebUI::configKeyLoad(const String& name)
 {
-	String val = crm.var(name);
-	if (val == F("null"))
-		return default_val;
-	else
-		return val;
+	return crm.var(name);
 }
 
 void WebUI::onInterface()
@@ -528,7 +519,7 @@ void WebUI::onInterface()
 	crm.output({ OUTPUT_TABL, F("enrolled"), F("Module enrolled"), NDEF, NCLR });
 	crm.output({ OUTPUT_TABL, F("lastPoll"), F("Last poll, ms"), NDEF });
 	crm.group(G_START);
-	crm.input({ INPUT_NUMBER, "c_busaddr", "Module address", String(Config.busAddress) });
+	crm.input({ INPUT_NUMBER, "c_busaddr", "Module address", "79" });
 	crm.input({ INPUT_BUTTON, "savecfg", "Save & reboot" });
 	crm.group(G_END);
 	crm.output({ OUTPUT_TABL, F("received"), F("Received messages"), NDEF });
@@ -541,7 +532,7 @@ void WebUI::onInterface()
 	crm.output({ OUTPUT_TABL, F("retries"), F("Requests retries"), NDEF });
 
 	crm.page("&#xf1de; Features");
-	crm.input({ INPUT_CHECKBOX, "c_dl900", "Enable DL900 TCP/IP download (port " + String(DL900_PORT) + ")", "0", "0" });
+	crm.input({ INPUT_CHECKBOX, "c_dl900", "Enable DL900 TCP/IP download (port " + String(DL900_PORT) + ")", "1", "0" });
 	crm.input({ INPUT_CHECKBOX, "c_nx584", "Enable NX584 binary commands (port " + String(NX584_PORT) + ")", "0", "0" });
 	crm.input({ INPUT_CHECKBOX, "c_dcui", "Enable direct shell to NX bus (port " + String(DIRECT_UI_PORT) + ")", "0", "0" });
 	crm.input({ INPUT_CHECKBOX, "c_dbg", "Enable raw NX bus messages streaming (port " + String(DEBUG_PORT) + ")", "0", "0" });
@@ -550,11 +541,11 @@ void WebUI::onInterface()
 #if ETH_ENABLED == 1
 	crm.output({ OUTPUT_LABEL, "", "Ethernet", "left", "#0f0", "20" });
 	crm.group(G_START);
-	crm.input({ INPUT_TEXT, "c_ip",					"IP",			Config.ip.toString(),		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
-	crm.input({ INPUT_TEXT, "c_subnet",				"Mask",			Config.subnet.toString(),	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_ip",					"IP",			"192.168.1.200",	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_subnet",				"Mask",			"255.255.255.0",	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
 	crm.group(G_END);
-	crm.input({ INPUT_TEXT, "c_gateway",			"Gateway",		Config.gateway.toString(),	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
-	crm.input({ INPUT_TEXT, "c_dns",				"DNS server",	Config.dns.toString(),		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_gateway",			"Gateway",		"192.168.1.1",		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_dns",				"DNS server",	"192.168.1.1",		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
 	crm.output({ OUTPUT_LABEL, "", "WiFi", "left", "#0f0", "20" });
 	crm.input({ INPUT_CHECKBOX, "_uw", "Enable WiFi", "0", "1" });
 	if (crm.var("_uw") == "1")
@@ -562,14 +553,14 @@ void WebUI::onInterface()
 		crm.wifiForm(WIFI_AP, "NX Gateway");
 	
 	crm.output({ OUTPUT_LABEL, "", "MQTT", "left", "#0f0", "20" });
-	crm.input({ INPUT_TEXT, "c_mqttserver",			"MQTT server",	Config.mqttServer });
+	crm.input({ INPUT_TEXT, "c_mqttserver",			"MQTT server",	"mqtt://example.com" });
 	crm.group(G_START);
-	crm.input({ INPUT_TEXT, "c_mqttuser",			"MQTT user",	 Config.mqttUsername });
-	crm.input({ INPUT_PASSWORD, "c_mqttpassword",   "MQTT password", Config.mqttPassword });
+	crm.input({ INPUT_TEXT, "c_mqttuser",			"MQTT user",	 "" });
+	crm.input({ INPUT_PASSWORD, "c_mqttpassword",   "MQTT password", "" });
 	crm.group(G_END);
-	crm.input({ INPUT_TEXT, "c_mqttid",   "MQTT device ID", Config.mqttID, F("^[a-zA-Z0-9_\\\\-]+(?:\\\\/[a-zA-Z0-9_\\\\-]+)*$") });
+	crm.input({ INPUT_TEXT, "c_mqttid",   "MQTT device ID", "nxipgw/" + crm.getID(), F("^[a-zA-Z0-9_\\\\-]+(?:\\\\/[a-zA-Z0-9_\\\\-]+)*$") });
 	crm.output({ OUTPUT_LABEL, "mqttok", "", "left", "#bbb"});
 	crm.output({ OUTPUT_LABEL, "", "Security", "left", "#0f0", "20" });
-	crm.input({ INPUT_PASSWORD, "c_password", "WebUI & OTA update password", Config.password });
+	crm.input({ INPUT_PASSWORD, "c_password", "WebUI & OTA update password", "caddx" });
 	crm.input({ INPUT_BUTTON, "savecfg", "Save & reboot" });
 }

@@ -32,13 +32,13 @@ void CRMui3::cfgLoad() {
         deserializeJson(cfg, cfg_str);
       } else SPLN(F("[CFG] Failed to open or read config file\nLoaded default value"));
     } else SPLN (F("[CFG] Can't finded config.json file\nLoaded default value"));
-    if (var(F("_L")) == F("null")) var(F("_L"), F("ru"));
+    // == BEGIN EDIT ==
+    // Changed default language
+    if (var(F("_L")) == F("null")) var(F("_L"), F("en"));
+    // == END EDIT ==
     if (var(F("_C1")) == F("null")) var(F("_C1"), F("#0098d9"));
     if (var(F("_C2")) == F("null")) var(F("_C2"), F("#ffffff"));
-    // == BEGIN EDIT ==
-    // We need cfgLoad before http running so it should not interact with ui
-    //ui();
-    // == END EDIT ==
+    ui();
     cfgPrint();
     cfgSave();
   } else SPLN (F("\n\n[CFG] Can't initialize SPIFFS"));

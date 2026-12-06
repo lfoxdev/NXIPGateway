@@ -124,7 +124,7 @@ void CRMui3::wifiSTA() {
 
 
 void CRMui3::wifiAP() {
-  WiFi.softAP(var(F("_as")).c_str(), var(F("_ap")).c_str());
+  WiFi.softAP(var(F("_as")).c_str(), var(F("_ap")).isEmpty() ? NULL : var(F("_ap")).c_str());
   String m = String();
   m += F("[WiFi] AP name: ");
   m += var(F("_as"));

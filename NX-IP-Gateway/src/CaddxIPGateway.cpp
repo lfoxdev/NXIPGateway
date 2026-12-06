@@ -30,7 +30,9 @@ void setup() {
 	Serial.begin(19200);
     Serial.println("Booting...");
 
-    delay(1000);
+#if ETH_ENABLED == 1
+    ETH.begin();
+#endif
 
     gpio_reset_pin(CFGCLR_PIN);
     gpio_set_direction(CFGCLR_PIN, GPIO_MODE_INPUT);
@@ -43,14 +45,14 @@ void setup() {
         Serial.println("Config reset to defaults");
         WebUI::cfgDelete();
     }
-    WebUI::cfgLoad();
+
+    WebUI::start();
     Config.load();
 
 #if ETH_ENABLED == 1
-    ETH.begin();
     ETH.config(Config.ip, Config.gateway, Config.subnet, Config.dns);
     Serial.printf("Server started on %s/%s, default gateway on %s, DNS server %s\r\n", Config.ip.toString().c_str(), Config.subnet.toString().c_str(), Config.gateway.toString().c_str(), Config.dns.toString().c_str());
-#endif
+#endif 
 
     ArduinoOTA
         .onStart([]() {
@@ -123,8 +125,6 @@ void setup() {
         nx584.start();
     if (Config.dl900Enabled)
         dl900.start();
-
-    WebUI::start();
 
     if (!Config.mqttServer.isEmpty()) {
         MQTT.start(Config.mqttServer, Config.mqttUsername, Config.mqttPassword);
