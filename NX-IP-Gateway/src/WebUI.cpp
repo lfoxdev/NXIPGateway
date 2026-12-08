@@ -519,7 +519,7 @@ void WebUI::onInterface()
 	crm.output({ OUTPUT_TABL, F("enrolled"), F("Module enrolled"), NDEF, NCLR });
 	crm.output({ OUTPUT_TABL, F("lastPoll"), F("Last poll, ms"), NDEF });
 	crm.group(G_START);
-	crm.input({ INPUT_NUMBER, "c_busaddr", "Module address", "79" });
+	crm.input({ INPUT_NUMBER, "c_busaddr", "Module address", DEFAULT_BUS_ADDRESS });
 	crm.input({ INPUT_BUTTON, "savecfg", "Save & reboot" });
 	crm.group(G_END);
 	crm.output({ OUTPUT_TABL, F("received"), F("Received messages"), NDEF });
@@ -541,11 +541,11 @@ void WebUI::onInterface()
 #if ETH_ENABLED == 1
 	crm.output({ OUTPUT_LABEL, "", "Ethernet", "left", "#0f0", "20" });
 	crm.group(G_START);
-	crm.input({ INPUT_TEXT, "c_ip",					"IP",			"192.168.1.200",	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
-	crm.input({ INPUT_TEXT, "c_subnet",				"Mask",			"255.255.255.0",	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_ip",					"IP",			DEFAULT_IP,			F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_subnet",				"Mask",			DEFAULT_MASK,		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
 	crm.group(G_END);
-	crm.input({ INPUT_TEXT, "c_gateway",			"Gateway",		"192.168.1.1",		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
-	crm.input({ INPUT_TEXT, "c_dns",				"DNS server",	"192.168.1.1",		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_gateway",			"Gateway",		DEFAULT_GATEWAY,	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
+	crm.input({ INPUT_TEXT, "c_dns",				"DNS server",	DEFAULT_DNS,		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
 	crm.output({ OUTPUT_LABEL, "", "WiFi", "left", "#0f0", "20" });
 	crm.input({ INPUT_CHECKBOX, "_uw", "Enable WiFi", "0", "1" });
 	if (crm.var("_uw") == "1")
@@ -553,14 +553,14 @@ void WebUI::onInterface()
 		crm.wifiForm(WIFI_AP, "NX Gateway");
 	
 	crm.output({ OUTPUT_LABEL, "", "MQTT", "left", "#0f0", "20" });
-	crm.input({ INPUT_TEXT, "c_mqttserver",			"MQTT server",	"mqtt://example.com" });
+	crm.input({ INPUT_TEXT, "c_mqttserver",			"MQTT server",	DEFAULT_MQTT_SRV });
 	crm.group(G_START);
-	crm.input({ INPUT_TEXT, "c_mqttuser",			"MQTT user",	 "" });
-	crm.input({ INPUT_PASSWORD, "c_mqttpassword",   "MQTT password", "" });
+	crm.input({ INPUT_TEXT, "c_mqttuser",			"MQTT user",	 DEFAULT_MQTT_USER });
+	crm.input({ INPUT_PASSWORD, "c_mqttpassword",   "MQTT password", DEFAULT_MQTT_PASS });
 	crm.group(G_END);
-	crm.input({ INPUT_TEXT, "c_mqttid",   "MQTT device ID", "nxipgw/" + crm.getID(), F("^[a-zA-Z0-9_\\\\-]+(?:\\\\/[a-zA-Z0-9_\\\\-]+)*$") });
+	crm.input({ INPUT_TEXT, "c_mqttid",   "MQTT device ID", DEFAULT_MQTT_ID, F("^[a-zA-Z0-9_\\\\-]+(?:\\\\/[a-zA-Z0-9_\\\\-]+)*$") });
 	crm.output({ OUTPUT_LABEL, "mqttok", "", "left", "#bbb"});
 	crm.output({ OUTPUT_LABEL, "", "Security", "left", "#0f0", "20" });
-	crm.input({ INPUT_PASSWORD, "c_password", "WebUI & OTA update password", "caddx" });
+	crm.input({ INPUT_PASSWORD, "c_password", "WebUI & OTA update password", DEFAULT_PASSWORD });
 	crm.input({ INPUT_BUTTON, "savecfg", "Save & reboot" });
 }
