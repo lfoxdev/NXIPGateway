@@ -25,7 +25,7 @@ All commands were obtained from the NX-6v2 panel (version 1.13), but are likely 
 # Required hardware
 
  - ESP32 with minimum of 4 MB flash
-	- WT32-ETH01 module with Ethernet is recommended. Modules with Wi-Fi only should also be supported, but may not be sufficiently tested.
+	- WT32-ETH01 module with Ethernet is recommended. Modules with Wi-Fi only should also be supported, but may run out of memory and are not sufficiently tested.
 > [!NOTE]
 > ESP8266 will not be supported as the code requires more memory and uses FreeRTOS capabilities
 
@@ -83,11 +83,15 @@ The firmware is provided as a source code for the PlatformIO environment, as wel
 
 Then enroll module by entering and exiting panel programming mode (press *8 - 9713 - Exit on the keypad, where 9713 is your programming code). If you are using an original NX-590E module or another device with network address 79, you can change the address of this module via the WebUI. You can check if module is enrolled sucessfully on the Serial page of the WebUI. If module is not enrolled, it can only listen to panel messages, but can't send any requests or commands itself.
 
+[*I don't know programming code!*](https://github.com/lfoxdev/NXIPGateway/wiki/How-to-retrieve-programming-code)
+
 ## Updating
 
 You can update module firmware via web interface. Download the latest OTA firmware image (`xxx_ota.bin`),  press Gear icon on the bottom of the web interface navigation panel, select downloaded file and click **Update**.
 If you are building from source, upload file `.pio/build/XXX/firmware.bin`.
-Arduino OTA is also available (password is the same as in web interface)
+Arduino OTA is also available (password is the same as in web interface).
+
+From version 1.1.1, OTA updates have become fail-safe. After updating and rebooting, module would ping default gateway and roll back to previous firmware if not successed. Please make sure default gateway is availiable and responding to ICMP before updating, or disable this option in `Config.h`.
 
 # License
 ### 1. Non-Commercial Use (Free) 
