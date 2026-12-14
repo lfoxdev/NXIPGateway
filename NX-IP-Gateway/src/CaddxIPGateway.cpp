@@ -80,17 +80,14 @@ void setup() {
 
     FailSafeOTA::setupOTA(); 
 
-    panel.start(Config.busAddress);
-
-    // Debug, DCUI and other features are started from WebUI::onVarChange() on CRMui3 initialization
-
-
     if (!Config.mqttServer.isEmpty()) {
         MQTT.start(Config.mqttServer, Config.mqttUsername, Config.mqttPassword);
         ESP_LOGI(LOG_TAG, "MQTT broker is set to %s with username %s", Config.mqttServer.c_str(), Config.mqttUsername.c_str());
     } else
         ESP_LOGI(LOG_TAG, "MQTT disabled");
 
+    panel.start(Config.busAddress);
+    // Debug, DCUI and other features were started from WebUI::onVarChange() on CRMui3 initialization
 }
 
 void loop() {

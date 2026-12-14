@@ -594,7 +594,7 @@ void NX584::start()
     }
     ESP_LOGI(LOG_TAG, "Starting NX584 emul");
     tcpServer.begin();
-    xTaskCreate(processCommunication, "NX584", 4096, this, tskIDLE_PRIORITY + 1, &gwCommunicationTask);
+    xTaskCreate(processCommunication, "NX584", 2560, this, tskIDLE_PRIORITY + 1, &gwCommunicationTask);
 }
 
 void NX584::stop()

@@ -6,7 +6,7 @@
 #include <IPAddress.h>
 #include <WString.h>
 
-#define VERSION "1.1.1U4"
+#define VERSION "1.1.1U6"
 
 // Panel address on NX bus
 #define PANEL 0x08
@@ -36,7 +36,7 @@
 #define WEBUI_UPD_PERIOD_FULL 10000
 
 // Watchdog timer, ms
-#define WDT_TIMEOUT 60000
+#define WDT_TIMEOUT 30000
 
 // Firware will check IPv4 gateway reachability after OTA and roll back firmware if gateway is inaccessibble
 #define USE_OTA_ROLLBACK true

@@ -102,8 +102,8 @@ void WebUI::start()
 	crm.begin("NetworX IP Gateway", onInterface, onVarChange);
 	crm.contacts("", "", "https://github.com/lfoxdev/NXIPGateway");
 	crm.version(VERSION);
-	if (Config.password != "")
-		crm.setWebAuth("admin", Config.password);
+	if (crm.var("c_password") != "")
+		crm.setWebAuth("admin", crm.var("c_password"));
 }
 
 void WebUI::onVarChange()
@@ -547,7 +547,7 @@ void WebUI::onInterface()
 	crm.input({ INPUT_TEXT, "c_gateway",			"Gateway",		DEFAULT_GATEWAY,	F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
 	crm.input({ INPUT_TEXT, "c_dns",				"DNS server",	DEFAULT_DNS,		F("[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}") });
 	crm.output({ OUTPUT_LABEL, "", "WiFi", "left", "#0f0", "20" });
-	crm.input({ INPUT_CHECKBOX, "_uw", "Enable WiFi", "0", "1" });
+	crm.input({ INPUT_CHECKBOX, "_uw", "Enable WiFi", "1", "1" });
 	if (crm.var("_uw") == "1")
 #endif
 		crm.wifiForm(WIFI_AP, "NX Gateway");

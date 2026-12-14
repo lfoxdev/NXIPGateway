@@ -56,7 +56,7 @@ void NXBus::processPacketFromISR(uint16_t* rx_buf, size_t rx_len, BaseType_t* px
 		counters.queue_overflows++;
 	// Check if we are allowed to send anything after received packet
 	if (msg.dest == own_address || (msg.dest <= 0x07 && msg.dest == own_address % 8)) {
-		if (registered && xQueueReceiveFromISR(panel->nxSendQueue, &msg, pxHigherPriorityTaskWoken) == pdPASS) {
+		if (xQueueReceiveFromISR(panel->nxSendQueue, &msg, pxHigherPriorityTaskWoken) == pdPASS) {
 			// Send message from queue if we have it
 			uint16_t tx_buf[MAX_PACKET_SIZE];
 			size_t tx_len = makePacket(&msg, tx_buf);

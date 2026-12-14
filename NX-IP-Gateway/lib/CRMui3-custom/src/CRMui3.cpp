@@ -494,7 +494,6 @@ void CRMui3::http() {
     server.on("/update", HTTP_POST, [this](AsyncWebServerRequest * request) {
     if (_WebAuthLogin && !request->authenticate((*_WebAuthLogin).c_str(), (*_WebAuthPass).c_str()))
       return request->requestAuthentication();
-    _espNeedReboot = !Update.hasError();
     AsyncWebServerResponse *response = request->beginResponse(200, F("text/html"), (_espNeedReboot ? F("UPDATE SUCCESS! Please go back") : F("UPDATE FAILED! Please try again")));
     response->addHeader(F("Connection"), F("close"));
     request->send(response);
@@ -506,15 +505,28 @@ void CRMui3::http() {
 #ifndef ESP32
       Update.runAsync(true);
 #endif
-      if (!Update.begin((ESP.getFreeSketchSpace() - 0x1000) & 0xFFFFF000)) Update.printError(Serial);
+      if (!Update.begin((ESP.getFreeSketchSpace() - 0x1000) & 0xFFFFF000)) {
+        Update.printError(Serial);
+        request->send(400, F("text/plain"), F("Update begin failed"));
+        return;
+      }
     }
-    if (!Update.hasError() && Update.write(data, len) != len) Update.printError(Serial);
+    if (!Update.hasError() && Update.write(data, len) != len) {
+        Update.printError(Serial);
+        request->send(400, F("text/plain"), F("Update write failed"));
+        return;
+      }
     if (final) {
       if (Update.end(true)) {
         SPLN(F("Update success"));
+        _espNeedReboot = !Update.hasError();
+        request->send(200, F("text/plain"), F("UPDATE SUCCESS! Please go back"));
       } else {
         Update.printError(Serial);
+        request->send(400, F("text/plain"), F("Update end failed"));
+        return;
       }
+
     }
   }); 
 

@@ -1,7 +1,3 @@
-// 
-// 
-// 
-
 #include "Config.h"
 #include "DCUI.h"
 #include "NXPanel.h"
@@ -13,31 +9,9 @@
 extern NXPanel panel;
 
 void onTelnetInput(String line) {
-    // Simple cleanup for telnet line
-    String clean = "";
-    clean.reserve(line.length());
-    for (size_t i = 0; i < line.length(); i++) {
-        uint8_t ch = (uint8_t)line[i];
-        // Apply backspace & delete keys
-        if (ch == 0x08 || ch == 0x7F) {
-            if (clean.length() > 0)
-                clean.remove(clean.length() - 1);
-            continue;
-        }
-        // Ignore ANSI sequences
-        if (ch == 0x1B) {
-            if (i + 2 < line.length() && line[i + 1] == '[') {
-            i += 2;
-            while (line[i] != '\0' && (uint8_t)line[i] < 0x40) 
-                i++;
-            continue;
-            }
-        }
-        clean += (char)ch;
-    }
     NXMessage request;
     uint8_t databuf[MAX_PACKET_SIZE];
-    int n = hexStringToBytes(databuf, clean.c_str(), clean.length());
+    int n = hexStringToBytes(databuf, line.c_str(), line.length());
     if (n > 1) {
         request.dest = databuf[0];
         memcpy(request.data.bytes, databuf + 1, n - 1);
@@ -62,7 +36,7 @@ void onTelnetInput(String line) {
         }
     }
     else {
-        dcui.telnet.println("\t\tErr: malformed string");
+        dcui.telnet.println("\t\tErr: malformed string " + line);
     }
 }
 
@@ -95,7 +69,7 @@ void DCUI::start()
     telnet.onConnect(onTelnetConnect);
     telnet.onInputReceived(onTelnetInput);
     telnet.begin(DIRECT_UI_PORT, false);
-    xTaskCreate(processCommunication, "directCommunication", 4096, this, tskIDLE_PRIORITY + 1, &gwCommunicationTask);
+    xTaskCreate(processCommunication, "directCommunication", 2048, this, tskIDLE_PRIORITY + 1, &gwCommunicationTask);
 }
 
 void DCUI::stop()

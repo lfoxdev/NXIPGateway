@@ -36,7 +36,7 @@ void MQTTMgr::start(String brokerUri, String username, String password)
 void MQTTMgr::send(String topic, String payload, bool retain, int qos)
 {
     if (client) {
-        esp_mqtt_client_enqueue(client, (Config.mqttID + "/" + topic).c_str(), payload.c_str(), 0, qos, retain, true);
+        esp_mqtt_client_enqueue(client, topic.c_str(), payload.c_str(), 0, qos, retain, true);
     }
 }
 

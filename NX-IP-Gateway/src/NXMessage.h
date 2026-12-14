@@ -347,7 +347,7 @@ class NXMessage
 
      uint8_t length = 0;
 
-	 uint8_t msgNum() const {
+	 uint8_t IRAM_ATTR msgNum() const {
 		 return (data.msg00.msgnum & 0b01111111);
 	 }
 

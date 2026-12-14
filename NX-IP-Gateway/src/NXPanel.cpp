@@ -335,7 +335,7 @@ void NXPanel::start(uint8_t busAddress)
         ESP_LOGE(LOG_TAG, "Incorrect module address 0x%X", busAddress);
         return;
     }
-	xTaskCreate(processNXMessage, "processNXMessage", 2048, this, 10, &nxMsgProcessTask);
+	xTaskCreate(processNXMessage, "processNXMessage", 4096, this, 10, &nxMsgProcessTask);
     xTaskCreate(monitorLogEntries, "logMonitorTask", 2048, this, tskIDLE_PRIORITY + 1, &logMonitorTask);
 	ownBusAddr = busAddress;
 	NXMessage pong;

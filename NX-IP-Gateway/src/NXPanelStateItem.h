@@ -4,10 +4,11 @@
 #ifndef _NXPANELSTATEITEM_h
 #define _NXPANELSTATEITEM_h
 
+#include "Config.h"
 #include <array>
 #include <type_traits>
 #include <WString.h>
-
+#include <cstdio>
 
 
 // Forward declarations
@@ -23,7 +24,11 @@ class IPanelStateItem {
     public:       
         constexpr IPanelStateItem(const char* ns_, uint8_t index_, const char* name_, IPanelStateItemCallback callback_ = nullptr) : 
             ns(ns_), index(index_), name(name_), callback(callback_) {}
-        const String id() const { return String(ns) + "/" + String(index) + "/" + String(name); }
+        const String id() const { 
+            char buf[128];        
+            snprintf(buf, 128, "%s/%s/%u/%s", Config.mqttID.c_str(), ns, index, name);
+            return String(buf); 
+        }
         virtual String toString() const = 0;
     protected:
         const char* ns;
